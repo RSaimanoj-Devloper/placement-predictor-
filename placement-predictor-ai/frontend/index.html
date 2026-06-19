@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PLACEMENT PREDICTOR AI // Campus Readiness Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="hud-header">
+  <div class="hud-header__title">
+    <span class="hud-header__eyebrow">ML CAMPUS READINESS SCANNER</span>
+    <h1>PLACEMENT&nbsp;PREDICTOR<span class="accent">_AI</span></h1>
+  </div>
+  <div class="hud-header__status" id="modelStatus">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">CONNECTING TO MODEL…</span>
+  </div>
+</header>
+
+<main class="console">
+
+  <!-- LEFT PANEL: INPUT -->
+  <section class="panel panel--input" aria-labelledby="inputPanelTitle">
+    <h2 id="inputPanelTitle" class="panel__title">01 // STUDENT PROFILE INPUT</h2>
+
+    <div class="field" data-feature="cgpa">
+      <div class="field__row">
+        <label for="cgpa">CGPA</label>
+        <output id="cgpaVal">7.5</output>
+      </div>
+      <input type="range" id="cgpa" min="5" max="10" step="0.1" value="7.5" />
+    </div>
+
+    <div class="field" data-feature="internships">
+      <div class="field__row">
+        <label for="internships">INTERNSHIPS COMPLETED</label>
+        <output id="internshipsVal">1</output>
+      </div>
+      <input type="range" id="internships" min="0" max="6" step="1" value="1" />
+    </div>
+
+    <div class="field" data-feature="projects">
+      <div class="field__row">
+        <label for="projects">PROJECTS BUILT</label>
+        <output id="projectsVal">2</output>
+      </div>
+      <input type="range" id="projects" min="0" max="10" step="1" value="2" />
+    </div>
+
+    <div class="field" data-feature="certifications">
+      <div class="field__row">
+        <label for="certifications">CERTIFICATIONS</label>
+        <output id="certificationsVal">1</output>
+      </div>
+      <input type="range" id="certifications" min="0" max="8" step="1" value="1" />
+    </div>
+
+    <div class="field" data-feature="aptitude_score">
+      <div class="field__row">
+        <label for="aptitude_score">APTITUDE TEST SCORE</label>
+        <output id="aptitude_scoreVal">65</output>
+      </div>
+      <input type="range" id="aptitude_score" min="0" max="100" step="1" value="65" />
+    </div>
+
+    <div class="field" data-feature="communication_skill">
+      <div class="field__row">
+        <label for="communication_skill">COMMUNICATION SKILL (1-10)</label>
+        <output id="communication_skillVal">6</output>
+      </div>
+      <input type="range" id="communication_skill" min="1" max="10" step="1" value="6" />
+    </div>
+
+    <div class="field" data-feature="backlogs">
+      <div class="field__row">
+        <label for="backlogs">ACTIVE BACKLOGS</label>
+        <output id="backlogsVal">0</output>
+      </div>
+      <input type="range" id="backlogs" min="0" max="10" step="1" value="0" />
+    </div>
+
+    <button id="analyzeBtn" class="scan-btn">
+      <span>RUN PREDICTION</span>
+    </button>
+  </section>
+
+  <!-- RIGHT PANEL: OUTPUT -->
+  <section class="panel panel--output" aria-labelledby="outputPanelTitle">
+    <h2 id="outputPanelTitle" class="panel__title">02 // READINESS CORE</h2>
+
+    <div class="core-wrap">
+      <svg viewBox="0 0 240 240" class="core-gauge" id="coreGauge">
+        <circle class="core-gauge__track" cx="120" cy="120" r="100" />
+        <circle class="core-gauge__fill" cx="120" cy="120" r="100" id="gaugeFill" />
+        <g id="gaugeTicks"></g>
+      </svg>
+      <div class="core-readout">
+        <span class="core-readout__label">PLACEMENT&nbsp;PROBABILITY</span>
+        <span class="core-readout__value" id="probabilityValue">--%</span>
+        <span class="core-readout__verdict" id="verdictText">AWAITING INPUT</span>
+      </div>
+    </div>
+
+    <h3 class="panel__subtitle">FEATURE IMPACT ANALYSIS</h3>
+    <div class="impact-bars" id="impactBars">
+      <p class="impact-bars__empty">Run a prediction to see which factors influenced the result.</p>
+    </div>
+
+    <div class="model-card" id="modelCard">
+      <span>MODEL: RandomForestClassifier</span>
+      <span id="modelAccuracy">ACC --</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="hud-footer">
+  <span>Trained on 1,200 synthetic student records · scikit-learn · Flask API · v1.0</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
